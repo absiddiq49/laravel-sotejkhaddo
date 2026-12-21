@@ -36,7 +36,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
                 </button>
                 <a href="{{ route('home') }}" class="header-logo" aria-label="Sotej Khaddo">
-                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo — সতেজ খাদ্য" style="height:44px;width:auto;object-fit:contain;">
+                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}?v={{ filemtime(public_path('images/sotejkhaddo-logo.png')) }}" alt="Sotej Khaddo — সতেজ খাদ্য" style="height:44px;width:auto;object-fit:contain;">
                 </a>
             </div>
 
@@ -82,8 +82,8 @@
     <footer class="site-footer">
         <div class="footer-grid">
             <div>
-                <div style="display:inline-block;background:#fff;padding:8px 14px;border-radius:10px;margin-bottom:12px;">
-                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:36px;width:auto;object-fit:contain;">
+                <div style="margin-bottom:14px;">
+                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}?v={{ filemtime(public_path('images/sotejkhaddo-logo.png')) }}" alt="Sotej Khaddo" style="height:46px;width:auto;object-fit:contain;filter:brightness(1.12);">
                 </div>
                 <p style="font-size:13.5px;color:rgba(255,255,255,0.72);line-height:1.7;max-width:320px;">
                     রাজশাহীর নিজস্ব বাগান থেকে সংগৃহীত শতভাগ খাঁটি খেজুরের গুড় ও ঘরে তৈরি ঐতিহ্যবাহী খাবার।

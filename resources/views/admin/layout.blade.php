@@ -449,8 +449,8 @@
 <body>
     <div class="admin-shell">
         <aside class="admin-side">
-            <a href="{{ route('admin.dashboard') }}" class="admin-brand" style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:18px;border:none;justify-content:center;">
-                <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:32px;width:auto;object-fit:contain;">
+            <a href="{{ route('admin.dashboard') }}" class="admin-brand" style="border-bottom:1px solid rgba(255,255,255,0.12);padding:6px 8px 16px;margin-bottom:16px;justify-content:center;">
+                <img src="{{ asset('images/sotejkhaddo-logo.png') }}?v={{ filemtime(public_path('images/sotejkhaddo-logo.png')) }}" alt="Sotej Khaddo" style="height:38px;width:auto;object-fit:contain;filter:brightness(1.12);">
             </a>
 
             <div class="side-section-label">মেনু</div>

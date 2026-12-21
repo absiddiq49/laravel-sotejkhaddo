@@ -15,7 +15,7 @@
             <span>←</span><span>ফিরে যান</span>
         </a>
         <a href="{{ route('home') }}" style="display:inline-flex;align-items:center;">
-            <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:42px;width:auto;object-fit:contain;">
+            <img src="{{ asset('images/sotejkhaddo-logo.png') }}?v={{ filemtime(public_path('images/sotejkhaddo-logo.png')) }}" alt="Sotej Khaddo" style="height:42px;width:auto;object-fit:contain;">
         </a>
         <div class="memo-cod-pill"><span>✔</span><span>১০০% নিরাপদ অর্ডার</span></div>
     </header>
