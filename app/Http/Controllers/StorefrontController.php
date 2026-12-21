@@ -231,6 +231,8 @@ class StorefrontController extends Controller
             'district' => 'required|string|max:80',
             'thana' => 'required|string|max:80',
             'notes' => 'nullable|string|max:500',
+            'payment_method' => 'nullable|in:cod,bkash',
+            'bkash_trx' => 'nullable|string|max:80',
             'mode' => 'nullable|in:direct,cart',
             'direct_slug' => 'nullable|string',
             'direct_qty' => 'nullable|integer|min:1|max:50',
@@ -259,7 +261,13 @@ class StorefrontController extends Controller
         $delivery = Bn::deliveryCharge($subtotal, $validated['district']);
         $total = $subtotal + $delivery;
 
-        $order = DB::transaction(function () use ($validated, $items, $subtotal, $delivery, $total) {
+        $paymentMethod = $validated['payment_method'] ?? 'cod';
+        $notes = trim((string) ($validated['notes'] ?? ''));
+        if ($paymentMethod === 'bkash' && ! empty($validated['bkash_trx'])) {
+            $notes = trim($notes . ' | bKash TrxID: ' . $validated['bkash_trx']);
+        }
+
+        $order = DB::transaction(function () use ($validated, $items, $subtotal, $delivery, $total, $paymentMethod, $notes) {
             $order = Order::create([
                 'order_number' => 'SK-'.strtoupper(Str::random(6)),
                 'customer_name' => $validated['customer_name'],
@@ -270,9 +278,9 @@ class StorefrontController extends Controller
                 'subtotal' => $subtotal,
                 'delivery_charge' => $delivery,
                 'total' => $total,
-                'payment_method' => 'cod',
+                'payment_method' => $paymentMethod,
                 'status' => 'pending',
-                'notes' => $validated['notes'] ?? null,
+                'notes' => $notes ?: null,
             ]);
 
             foreach ($items as $item) {

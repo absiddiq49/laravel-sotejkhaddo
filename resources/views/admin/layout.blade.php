@@ -9,21 +9,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #F5F3EF;
+            --bg: #F6FAF4;
             --card: #FFFFFF;
-            --ink: #24160C;
-            --ink-soft: #5C4B3F;
-            --muted: #827266;
-            --border: #E8E1D9;
-            --border-strong: #D9CFC4;
-            --green: #0E4D2B;
-            --green-dark: #0B361F;
-            --saffron: #F28C18;
-            --gold: #EFA91E;
+            --ink: #1A2B16;
+            --ink-soft: #485844;
+            --muted: #71806D;
+            --border: #E2EBDD;
+            --border-strong: #CBD9C4;
+            --green: #2F9E12;
+            --green-dark: #22780B;
+            --saffron: #FF7A00;
+            --gold: #FF8C00;
             --whatsapp: #16A34A;
             --danger: #B91C1C;
             --radius: 12px;
-            --shadow-sm: 0 1px 2px rgba(36, 22, 12, 0.04), 0 4px 14px rgba(36, 22, 12, 0.03);
+            --shadow-sm: 0 1px 2px rgba(26, 43, 22, 0.04), 0 4px 14px rgba(26, 43, 22, 0.03);
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +49,7 @@
             position: sticky;
             top: 0;
             height: 100vh;
-            background: linear-gradient(180deg, #103521 0%, #0B2718 100%);
+            background: linear-gradient(180deg, #1E5410 0%, #143A0A 100%);
             color: #fff;
             padding: 20px 14px 16px;
             display: flex;
