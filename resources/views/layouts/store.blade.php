@@ -7,7 +7,7 @@
     <title>@yield('title', 'সতেজ খাদ্য | SotejKhaddo — খাঁটি ও নিরাপদ গ্রামীণ খাবার')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/sotejkhaddo.css') }}?v={{ filemtime(public_path('css/sotejkhaddo.css')) }}">
 </head>
 <body>

@@ -23,10 +23,10 @@
   --radius-lg: 18px;
   --shadow-sm: 0 1px 3px rgba(26, 43, 22, 0.05), 0 4px 14px rgba(26, 43, 22, 0.04);
   --shadow-md: 0 10px 28px rgba(47, 158, 18, 0.12);
-  --font-serif: 'Noto Serif Bengali', Georgia, serif;
-  --font-sans: 'Noto Sans Bengali', 'Geist', system-ui, -apple-system, sans-serif;
-  --font-en: 'Geist', system-ui, -apple-system, sans-serif;
-  --font-script: 'Galada', 'Noto Serif Bengali', cursive;
+  --font-serif: 'Hind Siliguri', 'Noto Serif Bengali', Georgia, serif;
+  --font-sans: 'Hind Siliguri', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-en: 'Geist', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  --font-script: 'Galada', 'Hind Siliguri', cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

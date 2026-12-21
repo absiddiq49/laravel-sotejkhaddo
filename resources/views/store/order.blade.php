@@ -6,7 +6,7 @@
     <title>অর্ডার মেমো — সতেজ খাদ্য (Sotej Khaddo)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/sotejkhaddo.css') }}?v={{ filemtime(public_path('css/sotejkhaddo.css')) }}">
 </head>
 <body class="memo-page-bg">
@@ -115,18 +115,15 @@
                 <div class="memo-form-grid-2" style="margin-top:14px;">
                     <label class="memo-field">
                         <span class="memo-label">জেলা <small>District</small></span>
-                        <div class="memo-input-icon-wrap">
-                            <input required list="bd-districts" name="district" id="districtInput" value="{{ old('district') }}" placeholder="জেলা বাছুন (ঢাকা ৳৬০)" class="memo-input" oninput="updateTotals()">
-                            <datalist id="bd-districts">
-                                @foreach($districts as $d)
-                                    <option value="{{ $d }}"></option>
-                                @endforeach
-                            </datalist>
-                        </div>
+                        <select required name="district" id="districtSelect" class="memo-input" onchange="onDistrictChange()" style="height:44px;cursor:pointer;">
+                            <option value="">জেলা নির্বাচন করুন</option>
+                        </select>
                     </label>
                     <label class="memo-field">
                         <span class="memo-label">থানা / উপজেলা <small>Thana</small></span>
-                        <input required type="text" name="thana" value="{{ old('thana') }}" placeholder="আপনার থানার নাম" class="memo-input">
+                        <select required name="thana" id="thanaSelect" class="memo-input" style="height:44px;cursor:pointer;" disabled>
+                            <option value="">আগে জেলা নির্বাচন করুন</option>
+                        </select>
                     </label>
                 </div>
 
@@ -232,10 +229,50 @@
         <div style="margin-top:10px;font-size:11.5px;color:var(--ink-muted);">সতেজ খাদ্য · রাজশাহী, বাংলাদেশ</div>
     </div>
 
+    <script src="{{ asset('js/bd-locations.js') }}"></script>
     <script>
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         const toBn = n => String(n).replace(/\d/g, d => bnDigits[d]);
         const fmtTaka = n => '৳' + toBn(Number(n).toLocaleString('en-US'));
+
+        const districtSelect = document.getElementById('districtSelect');
+        const thanaSelect = document.getElementById('thanaSelect');
+        const oldDistrict = @json(old('district', ''));
+        const oldThana = @json(old('thana', ''));
+
+        // Populate all 64 districts
+        Object.keys(window.BD_LOCATIONS || {}).forEach(dist => {
+            const opt = document.createElement('option');
+            opt.value = dist;
+            opt.textContent = dist === 'ঢাকা' ? 'ঢাকা (ডেলিভারি ৳৬০)' : dist;
+            if (oldDistrict === dist) opt.selected = true;
+            districtSelect.appendChild(opt);
+        });
+
+        function onDistrictChange(preserveThana = false) {
+            const dist = districtSelect.value;
+            const thanas = (window.BD_LOCATIONS && window.BD_LOCATIONS[dist]) ? window.BD_LOCATIONS[dist] : [];
+            thanaSelect.innerHTML = '';
+
+            if (!dist) {
+                thanaSelect.disabled = true;
+                thanaSelect.innerHTML = '<option value="">আগে জেলা নির্বাচন করুন</option>';
+            } else {
+                thanaSelect.disabled = false;
+                const first = document.createElement('option');
+                first.value = '';
+                first.textContent = 'থানা / উপজেলা নির্বাচন করুন';
+                thanaSelect.appendChild(first);
+                thanas.forEach(t => {
+                    const o = document.createElement('option');
+                    o.value = t;
+                    o.textContent = t;
+                    if (preserveThana && oldThana === t) o.selected = true;
+                    thanaSelect.appendChild(o);
+                });
+            }
+            updateTotals();
+        }
 
         const isDirectSingle = {{ ($mode === 'direct' && count($items) === 1) ? 'true' : 'false' }};
         const unitPrice = {{ ($mode === 'direct' && count($items) === 1) ? (int) $items[0]['product']->price : 0 }};
@@ -254,7 +291,7 @@
         }
 
         function updateTotals() {
-            const dist = (document.getElementById('districtInput').value || '').trim();
+            const dist = (districtSelect.value || '').trim();
             const isFree = subtotal >= 2600;
             const charge = isFree ? 0 : (dist === 'ঢাকা' ? 60 : 100);
             const total = subtotal + charge;
@@ -321,7 +358,7 @@
             setTimeout(() => btn.textContent = 'কপি করুন', 1800);
         }
 
-        updateTotals();
+        onDistrictChange(true);
     </script>
 </body>
 </html>

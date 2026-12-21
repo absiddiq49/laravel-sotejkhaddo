@@ -6,7 +6,7 @@
     <title>@yield('title', 'অ্যাডমিন প্যানেল') — সতেজ খাদ্য</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #F6FAF4;
@@ -28,7 +28,7 @@
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Noto Sans Bengali', 'Geist', system-ui, sans-serif;
+            font-family: 'Hind Siliguri', 'Geist', system-ui, sans-serif;
             background: var(--bg);
             color: var(--ink);
             line-height: 1.5;
@@ -191,7 +191,7 @@
             gap: 14px;
             margin-bottom: 22px;
         }
-        .admin-title { font-family: 'Noto Serif Bengali', serif; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+        .admin-title { font-family: 'Hind Siliguri', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); }
         .admin-subtitle { font-size: 13px; color: var(--muted); margin-top: 3px; }
         .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
