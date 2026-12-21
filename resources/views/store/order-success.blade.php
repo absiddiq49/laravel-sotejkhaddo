@@ -130,7 +130,7 @@
         <div class="ty-hero-card">
             <div class="ty-eyebrow">অর্ডার কনফার্ম</div>
             <div class="ty-script">ধন্যবাদ!</div>
-            <img src="{{ asset('images/order-thankyou-bag.jpg') }}" alt="Sotej Khaddo Order Confirmed" class="ty-bag-img">
+            <img src="{{ asset('images/order-thankyou-bag.jpg') }}?v={{ filemtime(public_path('images/order-thankyou-bag.jpg')) }}" alt="Sotej Khaddo Order Confirmed" class="ty-bag-img">
         </div>
 
         <h1 class="ty-headline">{{ $order->customer_name }}, আপনার অর্ডার পাঠানোর প্রস্তুতি চলছে</h1>
