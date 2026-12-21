@@ -1,264 +1,232 @@
 @extends('layouts.store')
 
 @section('content')
-    {{-- 1. Hero Section with 4-Stage Interactive Accordion --}}
-    <section class="hero-section" id="top">
-        <div class="hero-top">
+<div class="container">
+    {{-- 1. Clean High-Converting Hero Banner --}}
+    <section class="hero-wrap">
+        <div class="hero-banner">
             <div>
-                <h1 class="hero-title">
-                    খেজুরের
-                    <strong>খাঁটি গুড়</strong>
-                </h1>
-                <p class="hero-subtitle">শীতের ভোরের রস, মাটির চুলায় জ্বাল।</p>
-            </div>
-            <a href="{{ route('home', ['category' => 'jaggery']) }}#best-sellers" class="btn-primary">
-                <span>অর্ডার করুন</span>
-                <span>→</span>
-            </a>
-        </div>
+                <div class="hero-pill">১০০% খাঁটি · রাজশাহী থেকে সরাসরি</div>
+                <h1 class="hero-title">রাজশাহীর খাঁটি খেজুরের গুড় ও ঘরে তৈরি খাবার</h1>
+                <p class="hero-subtitle">কোনো চিনি, রং বা প্রিজারভেটিভ ছাড়াই সরাসরি গাছির বাগান থেকে আপনার পরিবারের জন্য নিরাপদ ও সতেজ খাবার।</p>
 
-        <div class="hero-stages" id="heroStages">
-            @foreach($heroStages as $idx => $stage)
-                <div class="hero-stage-card {{ $idx === 0 ? 'active' : '' }} {{ $stage['is_photo'] ? 'is-photo' : '' }}" data-stage="{{ $idx }}">
-                    @if($stage['is_photo'])
-                        <img src="{{ $stage['image'] }}" alt="{{ $stage['title'] }}" class="stage-bg">
-                    @else
-                        <div class="stage-product-img-wrap">
-                            <img src="{{ $stage['image'] }}" alt="{{ $stage['title'] }}" class="stage-product-img">
-                        </div>
-                    @endif
-
-                    <div class="stage-content">
-                        <div class="stage-time">{{ $stage['time'] }}</div>
-                        <div class="stage-title">{{ $stage['title'] }}</div>
-                        <div class="stage-extra" style="{{ $idx === 0 ? '' : 'display:none;' }}">
-                            <p class="stage-desc">{{ $stage['desc'] }}</p>
-                            @if($stage['link_label'] && $stage['slug'])
-                                <div class="stage-footer-link">
-                                    <span class="stage-price">{{ \App\Support\Bn::taka($stage['price']) }}</span>
-                                    <a href="{{ route('product.show', $stage['slug']) }}" class="stage-link-underline">{{ $stage['link_label'] }}</a>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
+                <div class="hero-cta-row">
+                    <a href="#products" class="btn-hero-gold">
+                        <span>এখনই অর্ডার করুন</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://wa.me/8801700000000" target="_blank" class="btn-hero-ghost">
+                        <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                    </a>
                 </div>
-            @endforeach
+
+                <div class="hero-stats">
+                    <div><strong>৫,০০০+</strong>সন্তুষ্ট পরিবার</div>
+                    <div><strong>১–৩ দিন</strong>সারা দেশে ডেলিভারি</div>
+                    <div><strong>COD</strong>পণ্য হাতে পেয়ে পেমেন্ট</div>
+                </div>
+            </div>
+
+            <div class="hero-collage">
+                <a href="{{ route('product.show', 'jhola-combo') }}" class="hero-img-card featured">
+                    <img src="/images/jaggery-combo.jpg" alt="ঝোলা গুড় কম্বো">
+                    <div>
+                        <span class="p-weight-chip">বেস্ট সেলার কম্বো</span>
+                        <div class="hero-img-title" style="font-size:15px;">ঝোলা গুড় কম্বো (৩ কেজি)</div>
+                        <div class="hero-img-price" style="font-size:14px;">৳১,০৯০</div>
+                    </div>
+                </a>
+                <a href="{{ route('product.show', 'gol-patali') }}" class="hero-img-card">
+                    <img src="/images/jaggery-round-patali.jpg" alt="গোল পাটালি">
+                    <div class="hero-img-title">গোল পাটালি</div>
+                    <div class="hero-img-price">৳৪০০</div>
+                </a>
+                <a href="{{ route('product.show', 'amsotto-achar') }}" class="hero-img-card">
+                    <img src="/images/mango-pickle.jpg" alt="আমসত্ত্ব আচার">
+                    <div class="hero-img-title">আমসত্ত্ব আচার</div>
+                    <div class="hero-img-price">৳৭০০</div>
+                </a>
+            </div>
         </div>
     </section>
 
-    {{-- 2. Categories --}}
-    <section aria-label="আমাদের ক্যাটাগরিসমূহ">
-        <div class="section-header-band">
-            <div class="section-header-main">
-                <h2 class="section-title">আমাদের <strong>ক্যাটাগরিসমূহ</strong></h2>
+    {{-- 2. Trust Strip (GhorerBazar + Khaas Food Style) --}}
+    <section class="trust-grid" aria-label="আমাদের বৈশিষ্ট্য">
+        <div class="trust-card">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div>
+                <div class="trust-title">১০০% খাঁটি ও নিরাপদ</div>
+                <div class="trust-sub">কোনো চিনি বা কৃত্রিম রং নেই</div>
             </div>
-            <div class="section-header-aside">যা খুঁজছেন</div>
         </div>
+        <div class="trust-card">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <div>
+                <div class="trust-title">ক্যাশ অন ডেলিভারি</div>
+                <div class="trust-sub">পণ্য হাতে পেয়ে টাকা দিন</div>
+            </div>
+        </div>
+        <div class="trust-card">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+            <div>
+                <div class="trust-title">ফ্রি ডেলিভারি অফার</div>
+                <div class="trust-sub">৳২,৬০০+ অর্ডারে সারা দেশে</div>
+            </div>
+        </div>
+        <div class="trust-card">
+            <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <div>
+                <div class="trust-title">সহজ রিটার্ন পলিসি</div>
+                <div class="trust-sub">ত্রুটি থাকলে ২৪ ঘণ্টায় বদল</div>
+            </div>
+        </div>
+    </section>
 
-        <div class="categories-grid">
-            <a href="{{ route('home', ['category' => 'all']) }}#best-sellers" class="category-cell">
-                <div class="category-img-wrap"><img src="/images/fresh-mango.jpg" alt="ফ্রেশ আম" class="category-img"></div>
-                <div class="category-inner-card" style="background:var(--pastel-mango);">
-                    <div>
-                        <div class="cat-num">০১</div>
-                        <h3 class="cat-title">ফ্রেশ আম</h3>
-                        <div class="cat-en">FRESH MANGO · শীঘ্রই</div>
-                    </div>
-                    <span class="cat-arrow-btn">→</span>
+    {{-- 3. Shop By Category --}}
+    <section class="section-block">
+        <div class="section-head">
+            <div>
+                <h2 class="section-heading">ক্যাটাগরি অনুযায়ী দেখুন</h2>
+                <p class="section-sub">আপনার পছন্দের খাঁটি গ্রামীণ খাবার বেছে নিন</p>
+            </div>
+        </div>
+        <div class="cat-grid">
+            <a href="{{ route('home', ['category' => 'jaggery']) }}#products" class="cat-card">
+                <div>
+                    <div class="cat-card-title">খেজুরের গুড়</div>
+                    <div class="cat-card-count">{{ \App\Support\Bn::num($counts['jaggery']) }}টি পণ্য · ঝোলা, পাটালি, বীজ</div>
                 </div>
+                <img src="/images/jaggery-patali.jpg" alt="খেজুরের গুড়">
             </a>
-            <a href="{{ route('home', ['category' => 'homemade']) }}#best-sellers" class="category-cell">
-                <div class="category-img-wrap"><img src="/images/pumpkin-bori.jpg" alt="হোমমেড" class="category-img"></div>
-                <div class="category-inner-card" style="background:var(--pastel-homemade);">
-                    <div>
-                        <div class="cat-num">০২</div>
-                        <h3 class="cat-title">হোমমেড</h3>
-                        <div class="cat-en">HOMEMADE · {{ \App\Support\Bn::num($counts['homemade']) }}টি পণ্য</div>
-                    </div>
-                    <span class="cat-arrow-btn">→</span>
+            <a href="{{ route('home', ['category' => 'homemade']) }}#products" class="cat-card">
+                <div>
+                    <div class="cat-card-title">হোমমেড খাবার</div>
+                    <div class="cat-card-count">{{ \App\Support\Bn::num($counts['homemade']) }}টি পণ্য · আচার ও কুমড়ো বড়ি</div>
                 </div>
+                <img src="/images/pumpkin-bori.jpg" alt="হোমমেড">
             </a>
-            <a href="{{ route('home', ['category' => 'jaggery']) }}#best-sellers" class="category-cell">
-                <div class="category-img-wrap"><img src="/images/jaggery-patali.jpg" alt="গুড়" class="category-img"></div>
-                <div class="category-inner-card" style="background:var(--pastel-jaggery);">
-                    <div>
-                        <div class="cat-num">০৩</div>
-                        <h3 class="cat-title">গুড়</h3>
-                        <div class="cat-en">JAGGERY · {{ \App\Support\Bn::num($counts['jaggery']) }}টি পণ্য</div>
-                    </div>
-                    <span class="cat-arrow-btn">→</span>
+            <a href="{{ route('home', ['q' => 'কম্বো']) }}#products" class="cat-card">
+                <div>
+                    <div class="cat-card-title">ফ্যামিলি কম্বো</div>
+                    <div class="cat-card-count">সাশ্রয়ী প্যাক · পরিবারের জন্য সেরা</div>
                 </div>
+                <img src="/images/jaggery-combo.jpg" alt="কম্বো অফার">
             </a>
         </div>
     </section>
 
-    {{-- 3. Promise Marquee --}}
-    <div class="marquee-band">
-        <div class="marquee-track">
-            @for($i = 0; $i < 3; $i++)
-                @foreach(['১–৩ দিনে ডেলিভারি, সারা দেশে', '৳০ ডেলিভারি চার্জ, ৳২,৬০০+ অর্ডারে', '১০০% খাঁটি খেজুরের রস', '০ গ্রাম চিনি বা রং'] as $p)
-                    <div class="marquee-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 3C11 3.5 5 8.5 4 17C3.7 19.2 4.5 21 4.5 21C4.5 21 11.5 20.2 16 14.5C19.5 10 19.8 5.5 19 3Z" fill="#0E4D2B"/><path d="M21 7C16.5 7.5 13 10.5 12.5 15.5C12.3 17 12.8 18 12.8 18C12.8 18 17 17.4 19.5 14C21.5 11.2 21.5 8.5 21 7Z" fill="#F28C18"/></svg>
-                        <span>{{ $p }}</span>
-                    </div>
-                @endforeach
-            @endfor
-        </div>
-    </div>
-
-    {{-- 4. Best Sellers Grid --}}
-    <section id="best-sellers" aria-label="সেরা বিক্রি">
-        <div class="section-header-band">
-            <div class="section-header-main">
-                <h2 class="section-title">
+    {{-- 4. Main Products Grid (GhorerBazar dual-CTA cards) --}}
+    <section class="section-block" id="products">
+        <div class="section-head">
+            <div>
+                <h2 class="section-heading">
                     @if($search !== '')
-                        খোঁজের ফলাফল: <strong>“{{ $search }}”</strong>
+                        খোঁজের ফলাফল: “{{ $search }}”
                     @else
-                        সেরা <strong>বিক্রি</strong>
+                        আমাদের জনপ্রিয় পণ্যসমূহ
                     @endif
                 </h2>
-                <div class="filter-pills">
-                    <a href="{{ route('home', ['category' => 'all']) }}#best-sellers" class="filter-pill {{ $activeCategory === 'all' && $search === '' ? 'active' : '' }}">সব</a>
-                    <a href="{{ route('home', ['category' => 'homemade']) }}#best-sellers" class="filter-pill {{ $activeCategory === 'homemade' ? 'active' : '' }}">হোমমেড</a>
-                    <a href="{{ route('home', ['category' => 'jaggery']) }}#best-sellers" class="filter-pill {{ $activeCategory === 'jaggery' ? 'active' : '' }}">গুড়</a>
-                </div>
+                <p class="section-sub">মোট {{ \App\Support\Bn::num($products->count()) }}টি পণ্য পাওয়া গেছে</p>
             </div>
-            <div class="section-header-aside">
-                <a href="{{ route('home', ['category' => 'all']) }}#best-sellers" class="text-link-arrow">সব পণ্য →</a>
+            <div class="filter-bar">
+                <a href="{{ route('home') }}#products" class="filter-pill {{ $activeCategory === 'all' && $search === '' ? 'active' : '' }}">সব</a>
+                <a href="{{ route('home', ['category' => 'jaggery']) }}#products" class="filter-pill {{ $activeCategory === 'jaggery' ? 'active' : '' }}">খেজুরের গুড়</a>
+                <a href="{{ route('home', ['category' => 'homemade']) }}#products" class="filter-pill {{ $activeCategory === 'homemade' ? 'active' : '' }}">হোমমেড</a>
             </div>
         </div>
 
         <div class="products-grid">
             @forelse($products as $product)
-                <article class="product-card">
-                    <div class="product-card-top">
+                <article class="p-card">
+                    @if($product->discount_percent)
+                        <span class="p-discount-badge">-{{ \App\Support\Bn::num($product->discount_percent) }}%</span>
+                    @endif
+
+                    <a href="{{ route('product.show', $product->slug) }}" class="p-img-wrap">
+                        <img src="{{ $product->image }}" alt="{{ $product->title }}" loading="lazy">
+                    </a>
+
+                    <span class="p-weight-chip">{{ $product->weight }}</span>
+
+                    <h3 class="p-title">
+                        <a href="{{ route('product.show', $product->slug) }}">{{ $product->title }}</a>
+                    </h3>
+
+                    <div class="p-price-row">
+                        <span class="p-price">{{ \App\Support\Bn::taka($product->price) }}</span>
+                        @if($product->original_price)
+                            <span class="p-old-price">{{ \App\Support\Bn::taka($product->original_price) }}</span>
+                        @endif
+                    </div>
+
+                    <div class="p-actions">
+                        <a href="{{ route('order.page', ['product' => $product->slug, 'qty' => 1]) }}" class="btn-card-order">অর্ডার করুন</a>
                         <form action="{{ route('cart.add') }}" method="POST">
                             @csrf
                             <input type="hidden" name="product_id" value="{{ $product->id }}">
-                            <button type="submit" class="add-to-cart-pill">🛍 ব্যাগে রাখুন</button>
+                            <button type="submit" class="btn-card-bag" title="ব্যাগে যোগ করুন" aria-label="ব্যাগে যোগ করুন">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M12 10v6"/><path d="M9 13h6"/></svg>
+                            </button>
                         </form>
-                    </div>
-                    <a href="{{ route('product.show', $product->slug) }}" class="product-img-box">
-                        <img src="{{ $product->image }}" alt="{{ $product->title }}" loading="lazy">
-                    </a>
-                    <div class="product-info">
-                        <h3 class="product-title"><a href="{{ route('product.show', $product->slug) }}">{{ $product->title }}</a></h3>
-                        <div class="product-subtitle">{{ $product->subtitle }}</div>
-                        <div class="product-price-row">
-                            <span class="price-current">{{ \App\Support\Bn::taka($product->price) }}</span>
-                            @if($product->original_price)
-                                <span class="price-original">{{ \App\Support\Bn::taka($product->original_price) }}</span>
-                            @endif
-                            <span class="product-weight">{{ $product->weight }}</span>
-                        </div>
                     </div>
                 </article>
             @empty
-                <div style="grid-column:1 / -1;padding:48px 24px;text-align:center;color:var(--ink-secondary);">
-                    কোনো পণ্য পাওয়া যায়নি। <a href="{{ route('home') }}" style="text-decoration:underline;color:var(--ink-primary);">সব পণ্য দেখুন</a>
+                <div style="grid-column:1 / -1;background:#fff;border:1px solid var(--border);border-radius:12px;padding:48px 20px;text-align:center;">
+                    <p style="color:var(--ink-secondary);margin-bottom:12px;">“{{ $search }}” দিয়ে কোনো পণ্য পাওয়া যায়নি।</p>
+                    <a href="{{ route('home') }}#products" class="btn-primary">সব পণ্য দেখুন</a>
                 </div>
             @endforelse
         </div>
     </section>
 
-    {{-- 5. Brand Story --}}
-    <section class="story-section" id="our-story">
-        <div class="story-left">
-            <div class="eyebrow">আমাদের গল্প</div>
-            <h2 class="story-heading">রস থেকে <strong>পাটালী</strong></h2>
-            <p class="story-copy">শীতের ভোরে রাজশাহীর গাছিরা খেজুরের রস নামান। সেদিনই সেই রস জ্বাল দিয়ে আমরা গুড় আর পাটালী বানাই, যেভাবে আমাদের দাদি-নানিরা বানাতেন।</p>
-            <div class="story-steps">
-                <div class="story-step"><span class="story-step-num">১</span><span><strong>ভোরে রস সংগ্রহ</strong> — রাতভর জমা হওয়া টাটকা রস, সূর্য ওঠার আগেই।</span></div>
-                <div class="story-step"><span class="story-step-num">২</span><span><strong>ধীরে জ্বাল</strong> — বড় কড়াইয়ে ঘণ্টার পর ঘণ্টা, কোনো চিনি বা রং ছাড়া।</span></div>
-                <div class="story-step"><span class="story-step-num">৩</span><span><strong>আপনার দরজায়</strong> — ঢাকায় ১–২ দিন, সারা দেশে ২–৩ দিনে।</span></div>
-            </div>
-        </div>
-        <div class="story-right">
-            <div class="story-reel-card">
-                <img src="/images/story-orchard.jpg" alt="রাজশাহীর খেজুর বাগান">
-                <div class="story-reel-overlay">
-                    <div class="reel-badge"><span>সতেজ খাদ্য · প্রতিষ্ঠাতার কথা</span></div>
-                    <div class="reel-caption-box">
-                        <div style="font-weight:600;color:#F7C948;margin-bottom:4px;">আসলে গুড় তৈরির এই প্রসেসটা...</div>
-                        <div style="font-size:11.5px;opacity:0.9;">রাজশাহীর খেজুর বাগান থেকে, খাঁটি গুড় তৈরির গল্প</div>
+    {{-- 5. Featured Spotlight Banner --}}
+    @if($spotlightProduct)
+        <section class="section-block">
+            <div class="promo-split">
+                <div class="promo-left">
+                    <div class="promo-eyebrow">টক-ঝাল-মিষ্টি স্পেশাল</div>
+                    <h2 class="promo-title">ঘরে তৈরি {{ $spotlightProduct->title }}</h2>
+                    <p class="promo-desc">{{ $spotlightProduct->description }}</p>
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                        <a href="{{ route('order.page', ['product' => $spotlightProduct->slug, 'qty' => 1]) }}" class="btn-hero-gold">এখনই অর্ডার করুন →</a>
+                        <span style="font-size:15px;"><strong>{{ \App\Support\Bn::taka($spotlightProduct->price) }}</strong> · {{ $spotlightProduct->weight }}</span>
                     </div>
                 </div>
+                <div class="promo-right">
+                    <img src="{{ $spotlightProduct->image }}" alt="{{ $spotlightProduct->title }}">
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 6. Customer Reviews (BD Social Proof) --}}
+    <section class="section-block" id="reviews">
+        <div class="section-head">
+            <div>
+                <h2 class="section-heading">গ্রাহকদের মতামত</h2>
+                <p class="section-sub">সারা দেশ থেকে আমাদের নিয়মিত গ্রাহকদের অভিজ্ঞতা</p>
+            </div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">“গোল পাটালি আর ঝোলা গুড় দুটোই দারুণ! একদম ছোটবেলার গ্রামের খাঁটি ঘ্রাণ পেয়েছি। প্যাকেজিংও খুব সুন্দর ছিল।”</p>
+                <div class="review-author">তানভীর আহমেদ</div>
+                <div class="review-city">ধানমন্ডি, ঢাকা</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">“আমসত্ত্ব আচারটা অসাধারণ! টক-ঝাল-মিষ্টির ব্যালেন্স একদম পারফেক্ট। ২ দিনের মধ্যে হাতে পেয়েছি।”</p>
+                <div class="review-author">নুসরাত জাহান</div>
+                <div class="review-city">খুলশী, চট্টগ্রাম</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">“অর্ডার মেমো দেখে খুব সহজেই অর্ডার করতে পেরেছি। কোনো অগ্রিম টাকা লাগেনি, পণ্য দেখে তারপর পেমেন্ট করেছি।”</p>
+                <div class="review-author">মাহমুদুল হাসান</div>
+                <div class="review-city">জিন্দাবাজার, সিলেট</div>
             </div>
         </div>
     </section>
-
-    {{-- 6. Spotlight (Amsotto Achar) --}}
-    @if($spotlightProduct)
-        <section class="spotlight-section">
-            <div class="spotlight-left">
-                <div class="script-eyebrow">টক-ঝাল-মিষ্টি</div>
-                <div class="spotlight-sub-title">আমসত্ত্ব</div>
-                <h2 class="spotlight-big-title">আচার</h2>
-                <p class="spotlight-desc">খাঁটি আমসত্ত্বে তৈরি, মিষ্টি-টক-ঝালের দারুণ সমন্বয়।</p>
-                <div class="spotlight-cta-row">
-                    <a href="{{ route('order.page', ['product' => $spotlightProduct->slug, 'qty' => 1]) }}" class="btn-primary">
-                        <span>এখনই অর্ডার করুন</span><span>→</span>
-                    </a>
-                    <span style="font-size:14px;color:var(--ink-secondary);">{{ $spotlightProduct->weight }} <strong>{{ \App\Support\Bn::taka($spotlightProduct->price) }}</strong></span>
-                </div>
-            </div>
-            <div class="spotlight-right">
-                <div class="price-circle-badge">
-                    <strong>{{ \App\Support\Bn::taka($spotlightProduct->price) }}</strong>
-                    <span>থেকে শুরু</span>
-                </div>
-                <a href="{{ route('product.show', $spotlightProduct->slug) }}">
-                    <img src="{{ $spotlightProduct->image }}" alt="{{ $spotlightProduct->title }}" class="spotlight-img">
-                </a>
-            </div>
-        </section>
-    @endif
-
-    {{-- 7. Homemade Showcase --}}
-    @if($homemadeProducts->isNotEmpty())
-        <section>
-            <div class="section-header-band">
-                <div class="section-header-main">
-                    <h2 class="section-title">ঘরে <strong>তৈরি</strong></h2>
-                </div>
-                <div class="section-header-aside">
-                    <a href="{{ route('home', ['category' => 'homemade']) }}#best-sellers" class="text-link-arrow">হোমমেড সব →</a>
-                </div>
-            </div>
-            <div class="homemade-grid">
-                @foreach($homemadeProducts as $item)
-                    <div class="homemade-card">
-                        <a href="{{ route('product.show', $item->slug) }}">
-                            <img src="{{ $item->image }}" alt="{{ $item->title }}" class="homemade-card-img">
-                        </a>
-                        <div>
-                            <h3 class="homemade-card-title">{{ $item->title }}</h3>
-                            <p class="homemade-card-desc">{{ $item->description }}</p>
-                            <a href="{{ route('product.show', $item->slug) }}" class="text-link-arrow">{{ \App\Support\Bn::taka($item->price) }} থেকে →</a>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </section>
-    @endif
+</div>
 @endsection
-
-@push('scripts')
-<script>
-    (function () {
-        const cards = Array.from(document.querySelectorAll('.hero-stage-card'));
-        if (!cards.length) return;
-        let idx = 0;
-        function activate(i) {
-            idx = i;
-            cards.forEach((c, ci) => {
-                c.classList.toggle('active', ci === i);
-                const extra = c.querySelector('.stage-extra');
-                if (extra) extra.style.display = ci === i ? 'block' : 'none';
-            });
-        }
-        cards.forEach((c, ci) => c.addEventListener('click', () => activate(ci)));
-        setInterval(() => activate((idx + 1) % cards.length), 5200);
-    })();
-</script>
-@endpush

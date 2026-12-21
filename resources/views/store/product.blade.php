@@ -8,7 +8,7 @@
     <div class="pdp-breadcrumb">
         <a href="{{ route('home') }}" class="pdp-crumb-link">হোম</a>
         <span>›</span>
-        <a href="{{ route('home', ['category' => $product->category]) }}#best-sellers" class="pdp-crumb-link">{{ $product->category_label }}</a>
+        <a href="{{ route('home', ['category' => $product->category]) }}#products" class="pdp-crumb-link">{{ $product->category_label }}</a>
         <span>›</span>
         <span style="color:var(--ink-primary);font-weight:500;">{{ $product->title }}</span>
     </div>
@@ -133,7 +133,7 @@
     <section>
         <div class="section-header-band">
             <div class="section-header-main"><h2 class="section-title">আরও <strong>দেখুন</strong></h2></div>
-            <div class="section-header-aside"><a href="{{ route('home') }}#best-sellers" class="text-link-arrow">সব দেখুন →</a></div>
+            <div class="section-header-aside"><a href="{{ route('home') }}#products" class="text-link-arrow">সব দেখুন →</a></div>
         </div>
         <div class="products-grid">
             @foreach($related as $item)
