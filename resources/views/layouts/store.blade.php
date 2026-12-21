@@ -15,9 +15,9 @@
     <div class="utility-bar">
         <div class="utility-inner">
             <div class="utility-group">
-                <a href="tel:+8801700000000" class="utility-link">
+                <a href="tel:+8801615649989" class="utility-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <span>হটলাইন: ০১৭০০-০০০০০০</span>
+                    <span>হটলাইন / WhatsApp / bKash: ০১৬১৫-৬৪৯৯৮৯</span>
                 </a>
                 <span class="utility-link">৳২,৬০০+ অর্ডারে ফ্রি ডেলিভারি</span>
             </div>
@@ -35,14 +35,8 @@
                 <button type="button" class="mobile-menu-trigger" onclick="document.getElementById('mobileDrawer').style.display='flex'" aria-label="Menu">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
                 </button>
-                <a href="{{ route('home') }}" class="header-logo">
-                    <span class="header-logo-mark">
-                        <svg width="20" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 3C11 3.5 5 8.5 4 17C3.7 19.2 4.5 21 4.5 21C4.5 21 11.5 20.2 16 14.5C19.5 10 19.8 5.5 19 3Z" fill="#0E4D2B"/><path d="M21 7C16.5 7.5 13 10.5 12.5 15.5C12.3 17 12.8 18 12.8 18C12.8 18 17 17.4 19.5 14C21.5 11.2 21.5 8.5 21 7Z" fill="#F28C18"/></svg>
-                    </span>
-                    <span class="header-logo-text">
-                        <span class="header-logo-en">SotejKhaddo</span>
-                        <span class="header-logo-bn">সতেজ খাদ্য · খাঁটি স্বাদ</span>
-                    </span>
+                <a href="{{ route('home') }}" class="header-logo" aria-label="Sotej Khaddo">
+                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo — সতেজ খাদ্য" style="height:44px;width:auto;object-fit:contain;">
                 </a>
             </div>
 
@@ -88,14 +82,15 @@
     <footer class="site-footer">
         <div class="footer-grid">
             <div>
-                <div style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;">সতেজ খাদ্য (SotejKhaddo)</div>
+                <div style="display:inline-block;background:#fff;padding:8px 14px;border-radius:10px;margin-bottom:12px;">
+                    <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:36px;width:auto;object-fit:contain;">
+                </div>
                 <p style="font-size:13.5px;color:rgba(255,255,255,0.72);line-height:1.7;max-width:320px;">
                     রাজশাহীর নিজস্ব বাগান থেকে সংগৃহীত শতভাগ খাঁটি খেজুরের গুড় ও ঘরে তৈরি ঐতিহ্যবাহী খাবার।
                 </p>
                 <div class="pay-badges">
                     <span class="pay-pill">Cash on Delivery</span>
-                    <span class="pay-pill">bKash</span>
-                    <span class="pay-pill">Nagad</span>
+                    <span class="pay-pill" style="background:rgba(226,19,110,0.28);border:1px solid rgba(255,255,255,0.2);">bKash: ০১৬১৫-৬৪৯৯৮৯</span>
                 </div>
             </div>
             <div>
@@ -118,8 +113,9 @@
             <div>
                 <div class="footer-heading">যোগাযোগ</div>
                 <ul class="footer-list">
-                    <li><a href="tel:+8801700000000">হটলাইন: ০১৭০০-০০০০০০</a></li>
-                    <li><a href="https://wa.me/8801700000000" target="_blank">হোয়াটসঅ্যাপ অর্ডার</a></li>
+                    <li><a href="tel:+8801615649989">হটলাইন: ০১৬১৫-৬৪৯৯৮৯</a></li>
+                    <li><a href="https://wa.me/8801615649989" target="_blank">হোয়াটসঅ্যাপ: ০১৬১৫-৬৪৯৯৮৯</a></li>
+                    <li>bKash (Send Money): ০১৬১৫-৬৪৯৯৮৯</li>
                     <li>ইমেইল: hello@sotejkhaddo.com</li>
                     <li style="color:rgba(255,255,255,0.62);">ঢাকা ৳৬০ · বাইরে ৳১০০ (১–৩ দিন)</li>
                 </ul>
@@ -224,7 +220,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
             <span>ট্র্যাক</span>
         </a>
-        <a href="tel:+8801700000000" class="dock-center-btn" aria-label="কল করুন">
+        <a href="tel:+8801615649989" class="dock-center-btn" aria-label="কল করুন">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
         </a>
         <a href="{{ route('home') }}#products" class="dock-item">

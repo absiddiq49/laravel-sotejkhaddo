@@ -17,7 +17,7 @@
 <body>
     <div class="login-card">
         <div style="text-align:center;margin-bottom:22px;">
-            <div style="font-family:'Noto Serif Bengali',serif;font-size:26px;font-weight:700;color:#0E4D2B;">সতেজ খাদ্য</div>
+            <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:46px;width:auto;object-fit:contain;margin-bottom:6px;">
             <div style="font-size:13px;color:#755C4C;">বিজনেস অ্যাডমিন লগইন</div>
         </div>
 

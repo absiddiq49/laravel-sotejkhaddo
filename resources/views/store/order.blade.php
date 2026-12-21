@@ -14,13 +14,8 @@
         <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('home') }}" class="memo-back-btn">
             <span>←</span><span>ফিরে যান</span>
         </a>
-        <a href="{{ route('home') }}" style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;">
-            <span style="display:inline-flex;align-items:center;gap:2px;">
-                <span style="font-family:var(--font-en);font-weight:800;font-size:21px;color:var(--brand-green);">Sotej</span>
-                <svg width="13" height="15" viewBox="0 0 18 22" fill="none" style="margin-top:-6px;"><path d="M16.5 1.5C9.5 1.8 2.5 6.8 1.5 15.5C1.2 18 2.2 20 2.2 20C2.2 20 9.5 19.2 13.8 13.5C17.2 9 17.3 4.2 16.5 1.5Z" fill="#F28C18"/></svg>
-                <span style="font-family:var(--font-en);font-weight:800;font-size:15px;color:var(--brand-green);margin-top:3px;">khaddo</span>
-            </span>
-            <span style="font-family:var(--font-serif);font-weight:700;font-size:12px;color:var(--brand-green);margin-top:2px;">সতেজ খাদ্য</span>
+        <a href="{{ route('home') }}" style="display:inline-flex;align-items:center;">
+            <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:42px;width:auto;object-fit:contain;">
         </a>
         <div class="memo-cod-pill"><span>💵</span><span>পণ্য হাতে পেয়ে পেমেন্ট</span></div>
     </header>
@@ -131,7 +126,12 @@
                                 <div style="font-size:12.5px;color:var(--ink-muted);">পণ্য হাতে পেয়ে টাকা দেবেন। এখন কোনো পেমেন্ট নয়।</div>
                             </div>
                         </div>
-                        <div style="margin-top:12px;font-size:12.5px;color:var(--ink-secondary);">🚚 ঢাকায় ১–২ দিন (৳৬০) · ঢাকার বাইরে ২–৩ দিন (৳১০০)</div>
+                        <div style="margin-top:10px;font-size:12.5px;color:var(--ink-secondary);">
+                            🚚 ঢাকায় ১–২ দিন (৳৬০) · ঢাকার বাইরে ২–৩ দিন (৳১০০)
+                        </div>
+                        <div style="margin-top:6px;font-size:12.5px;color:#B01157;font-weight:600;">
+                            bKash (অগ্রিম দিতে চাইলে): ০১৬১৫-৬৪৯৯৮৯
+                        </div>
                     </div>
                     <div class="memo-pink-stamp">
                         <span>আগে অর্ডার</span>
@@ -187,8 +187,8 @@
     <div class="memo-help-footer">
         <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:8px;">অর্ডার করতে সমস্যা হচ্ছে?</div>
         <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13.5px;font-weight:500;">
-            <a href="tel:+8801700000000">📞 ফোনে অর্ডার - ০১৭০০-০০০০০০</a>
-            <a href="https://wa.me/8801700000000" target="_blank" style="color:#169C46;">💬 হোয়াটসঅ্যাপে অর্ডার</a>
+            <a href="tel:+8801615649989">📞 ফোনে অর্ডার - ০১৬১৫-৬৪৯৯৮৯</a>
+            <a href="https://wa.me/8801615649989" target="_blank" style="color:#169C46;">💬 হোয়াটসঅ্যাপে অর্ডার</a>
         </div>
         <div style="margin-top:10px;font-size:11.5px;color:var(--ink-muted);">সতেজ খাদ্য · রাজশাহী, বাংলাদেশ</div>
     </div>

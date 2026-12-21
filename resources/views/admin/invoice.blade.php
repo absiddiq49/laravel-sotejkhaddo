@@ -19,8 +19,8 @@
     <div class="inv">
         <div class="top">
             <div>
-                <h1 style="margin:0;color:#0E4D2B;font-size:24px;">সতেজ খাদ্য (SotejKhaddo)</h1>
-                <div style="font-size:12.5px;color:#555;">রাজশাহী, বাংলাদেশ · হটলাইন: ০১৭০০-০০০০০০</div>
+                <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:40px;width:auto;object-fit:contain;margin-bottom:4px;">
+                <div style="font-size:12.5px;color:#555;">রাজশাহী · কল / WhatsApp / bKash: ০১৬১৫-৬৪৯৯৮৯</div>
             </div>
             <div style="text-align:right;font-size:13px;">
                 <strong>অর্ডার মেমো: #{{ $order->order_number }}</strong><br>

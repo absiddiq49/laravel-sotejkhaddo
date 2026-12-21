@@ -15,7 +15,7 @@
                         <span>এখনই অর্ডার করুন</span>
                         <span>→</span>
                     </a>
-                    <a href="https://wa.me/8801700000000" target="_blank" class="btn-hero-ghost">
+                    <a href="https://wa.me/8801615649989" target="_blank" class="btn-hero-ghost">
                         <span>হোয়াটসঅ্যাপে অর্ডার</span>
                     </a>
                 </div>

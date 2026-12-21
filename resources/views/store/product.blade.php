@@ -73,8 +73,8 @@
             <div class="pdp-or-divider"><span>অথবা</span></div>
 
             <div class="pdp-quick-order-grid">
-                <a href="tel:+8801700000000" class="btn-espresso-pill">📞 ফোনে অর্ডার</a>
-                <a href="https://wa.me/8801700000000?text={{ urlencode('হ্যালো সতেজ খাদ্য, আমি '.$product->title.' ('.$product->weight.') অর্ডার করতে চাই।') }}" target="_blank" class="btn-whatsapp-pill">💬 হোয়াটসঅ্যাপে অর্ডার</a>
+                <a href="tel:+8801615649989" class="btn-espresso-pill">📞 ফোনে অর্ডার</a>
+                <a href="https://wa.me/8801615649989?text={{ urlencode('হ্যালো সতেজ খাদ্য, আমি '.$product->title.' ('.$product->weight.') অর্ডার করতে চাই।') }}" target="_blank" class="btn-whatsapp-pill">💬 হোয়াটসঅ্যাপে অর্ডার</a>
             </div>
         </div>
     </section>

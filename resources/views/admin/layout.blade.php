@@ -449,14 +449,8 @@
 <body>
     <div class="admin-shell">
         <aside class="admin-side">
-            <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-                <span class="admin-brand-mark">
-                    <svg width="18" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 3C11 3.5 5 8.5 4 17C3.7 19.2 4.5 21 4.5 21C4.5 21 11.5 20.2 16 14.5C19.5 10 19.8 5.5 19 3Z" fill="#fff"/><path d="M21 7C16.5 7.5 13 10.5 12.5 15.5C12.3 17 12.8 18 12.8 18C12.8 18 17 17.4 19.5 14C21.5 11.2 21.5 8.5 21 7Z" fill="#F28C18"/></svg>
-                </span>
-                <span class="admin-brand-text">
-                    <span class="admin-brand-name">সতেজ খাদ্য</span>
-                    <span class="admin-brand-sub">Admin Console</span>
-                </span>
+            <a href="{{ route('admin.dashboard') }}" class="admin-brand" style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:18px;border:none;justify-content:center;">
+                <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:32px;width:auto;object-fit:contain;">
             </a>
 
             <div class="side-section-label">মেনু</div>

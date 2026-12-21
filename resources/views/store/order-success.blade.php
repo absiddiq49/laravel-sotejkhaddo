@@ -11,10 +11,10 @@
     <div class="memo-card-container" style="padding-top:44px;">
         <div class="memo-card">
             <div class="memo-card-header">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 3C11 3.5 5 8.5 4 17C3.7 19.2 4.5 21 4.5 21C4.5 21 11.5 20.2 16 14.5C19.5 10 19.8 5.5 19 3Z" fill="#0E4D2B"/><path d="M21 7C16.5 7.5 13 10.5 12.5 15.5C12.3 17 12.8 18 12.8 18C12.8 18 17 17.4 19.5 14C21.5 11.2 21.5 8.5 21 7Z" fill="#F28C18"/></svg>
+                <img src="{{ asset('images/sotejkhaddo-logo.png') }}" alt="Sotej Khaddo" style="height:36px;width:auto;object-fit:contain;">
                 <div style="text-align:center;">
-                    <h1 class="memo-card-title" style="font-size:26px;">সতেজ খাদ্য — অর্ডার মেমো</h1>
-                    <div style="font-size:12px;color:var(--ink-muted);">রাজশাহী, বাংলাদেশ · ০১৭০০-০০০০০০</div>
+                    <h1 class="memo-card-title" style="font-size:24px;">অর্ডার মেমো</h1>
+                    <div style="font-size:12px;color:var(--ink-muted);">রাজশাহী · কল/WhatsApp/bKash: ০১৬১৫-৬৪৯৯৮৯</div>
                 </div>
                 <div style="text-align:right;font-size:11.5px;">
                     <div style="color:var(--ink-muted);">মেমো নং</div>
