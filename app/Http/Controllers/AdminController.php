@@ -54,12 +54,19 @@ class AdminController extends Controller
             'total_revenue' => Order::whereIn('status', ['confirmed', 'shipped', 'delivered'])->sum('total'),
             'total_orders' => Order::count(),
             'total_products' => Product::count(),
+            'in_stock_products' => Product::where('in_stock', true)->count(),
         ];
+
+        $statusCounts = [];
+        foreach (array_keys(Order::STATUSES) as $key) {
+            $statusCounts[$key] = Order::where('status', $key)->count();
+        }
 
         $recentOrders = Order::with('items')->latest()->take(8)->get();
 
         return view('admin.dashboard', [
             'stats' => $stats,
+            'statusCounts' => $statusCounts,
             'recentOrders' => $recentOrders,
         ]);
     }
@@ -88,9 +95,15 @@ class AdminController extends Controller
 
         $orders = $query->paginate(20)->withQueryString();
 
+        $statusCounts = ['all' => Order::count()];
+        foreach (array_keys(Order::STATUSES) as $key) {
+            $statusCounts[$key] = Order::where('status', $key)->count();
+        }
+
         return view('admin.orders', [
             'orders' => $orders,
             'status' => $status,
+            'statusCounts' => $statusCounts,
             'q' => $q,
         ]);
     }
