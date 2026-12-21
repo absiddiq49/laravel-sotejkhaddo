@@ -162,7 +162,7 @@
                 <div class="memo-cod-stamp-row">
                     <div>
                         <div style="font-weight:700;font-size:14px;color:var(--brand-green);">দ্রুত ও নিরাপদ হোম ডেলিভারি</div>
-                        <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:2px;">ঢাকায় ১–২ দিন (৳৬০) · ঢাকার বাইরে ২–৩ দিন (৳১০০)</div>
+                        <div id="etaText" style="font-size:12.5px;color:var(--ink-secondary);margin-top:2px;">🚚 ঢাকায় ১–২ দিন (৳৬০) · ঢাকার বাইরে ২–৩ দিন (৳১০০)</div>
                     </div>
                     <div class="memo-pink-stamp">
                         <span>১০০% খাঁটি</span>
@@ -202,6 +202,15 @@
                 <p class="memo-terms-note">
                     অর্ডার কনফার্ম করতে আমরা শীঘ্রই কল করব · <strong>01615649989</strong>
                 </p>
+
+                <div style="text-align:center;margin-top:10px;">
+                    <button type="button" onclick="const p=document.getElementById('policyBox');p.style.display=p.style.display==='none'?'block':'none';" style="font-size:12.5px;color:var(--ink-secondary);text-decoration:underline;">
+                        ডেলিভারি ও ফেরত নীতি ⌄
+                    </button>
+                    <p id="policyBox" style="display:none;margin-top:8px;font-size:12px;color:var(--ink-muted);max-width:460px;margin-inline:auto;line-height:1.6;">
+                        পণ্য হাতে পাওয়ার পর কোনো সমস্যা বা ত্রুটি থাকলে ২৪ ঘণ্টার মধ্যে ০১৬১৫-৬৪৯৯৮৯ নম্বরে জানালে বিনামূল্যে পরিবর্তন বা সম্পূর্ণ রিফান্ড দেওয়া হবে।
+                    </p>
+                </div>
             </form>
 
             <div class="memo-card-footer">
@@ -254,6 +263,19 @@
             document.getElementById('deliveryText').textContent = charge === 0 ? 'ফ্রি' : fmtTaka(charge);
             document.getElementById('grandTotalText').textContent = fmtTaka(total);
             document.getElementById('btnTotalText').textContent = fmtTaka(total) + ' ↗';
+
+            // Dynamic estimated delivery date in Bangla
+            const bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+            const now = new Date();
+            const d1 = new Date(now); d1.setDate(now.getDate() + (dist === 'ঢাকা' ? 1 : 2));
+            const d2 = new Date(now); d2.setDate(now.getDate() + (dist === 'ঢাকা' ? 2 : 3));
+            const eta = d1.getMonth() === d2.getMonth()
+                ? `${toBn(d1.getDate())}–${toBn(d2.getDate())} ${bnMonths[d1.getMonth()]}`
+                : `${toBn(d1.getDate())} ${bnMonths[d1.getMonth()]}–${toBn(d2.getDate())} ${bnMonths[d2.getMonth()]}`;
+            const etaEl = document.getElementById('etaText');
+            if (etaEl) {
+                etaEl.textContent = '🚚 সম্ভাব্য ডেলিভারি ' + eta + (charge === 0 ? ' (ফ্রি)' : ` (${fmtTaka(charge)})`);
+            }
 
             // Free delivery progress bar
             const pct = Math.min(100, Math.round((subtotal / 2600) * 100));
