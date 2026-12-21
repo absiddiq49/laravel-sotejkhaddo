@@ -25,10 +25,15 @@ class StorefrontController extends Controller
         }
 
         if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('subtitle', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+            $terms = $this->expandSearchTerms($search);
+            $query->where(function ($q) use ($terms) {
+                foreach ($terms as $term) {
+                    $q->orWhere('title', 'like', "%{$term}%")
+                        ->orWhere('subtitle', 'like', "%{$term}%")
+                        ->orWhere('slug', 'like', "%{$term}%")
+                        ->orWhere('category', 'like', "%{$term}%")
+                        ->orWhere('description', 'like', "%{$term}%");
+                }
             });
         }
 
@@ -364,5 +369,77 @@ class StorefrontController extends Controller
     private function getCartCount(): int
     {
         return (int) array_sum(session('cart', []));
+    }
+
+    /**
+     * Expand Bangla, English, and Banglish keywords so customers
+     * find products regardless of how they type (e.g. "gur", "bori", "amsotto").
+     */
+    private function expandSearchTerms(string $search): array
+    {
+        $raw = mb_strtolower(trim($search));
+        $terms = [$raw];
+
+        $aliases = [
+            'gur' => ['গুড়', 'jaggery', 'patali', 'jhola'],
+            'goor' => ['গুড়', 'jaggery'],
+            'gud' => ['গুড়', 'jaggery'],
+            'khejur' => ['খেজুর', 'date', 'jaggery', 'গুড়'],
+            'khejurer' => ['খেজুর', 'date', 'jaggery', 'গুড়'],
+            'date' => ['খেজুর', 'jaggery', 'গুড়'],
+            'jaggery' => ['গুড়', 'jaggery', 'পাটালি', 'ঝোলা'],
+            'jhola' => ['ঝোলা', 'liquid'],
+            'liquid' => ['ঝোলা', 'liquid'],
+            'patali' => ['পাটালি', 'patali'],
+            'gol' => ['গোল', 'round'],
+            'round' => ['গোল', 'round'],
+            'foil' => ['ফয়েল', 'foil'],
+            'lomba' => ['লম্বা', 'long'],
+            'long' => ['লম্বা', 'long'],
+            'beej' => ['বীজ', 'seed'],
+            'bij' => ['বীজ', 'seed'],
+            'seed' => ['বীজ', 'seed'],
+            'chocolate' => ['চকলেট', 'chocolate'],
+            'danadar' => ['দানাদার', 'granulated'],
+            'combo' => ['কম্বো', 'combo'],
+            'kombo' => ['কম্বো', 'combo'],
+            'bori' => ['বড়ি', 'bori', 'pumpkin'],
+            'kumro' => ['কুমড়ো', 'pumpkin', 'bori'],
+            'kumra' => ['কুমড়ো', 'pumpkin', 'bori'],
+            'pumpkin' => ['কুমড়ো', 'bori'],
+            'amsotto' => ['আমসত্ত্ব', 'mango leather', 'pickle'],
+            'amsottwo' => ['আমসত্ত্ব', 'mango leather', 'pickle'],
+            'aamsotto' => ['আমসত্ত্ব', 'mango leather', 'pickle'],
+            'achar' => ['আচার', 'pickle'],
+            'aachar' => ['আচার', 'pickle'],
+            'pickle' => ['আচার', 'pickle'],
+            'aam' => ['আম', 'mango', 'আমসত্ত্ব'],
+            'mango' => ['আম', 'mango', 'আমসত্ত্ব'],
+            'homemade' => ['হোমমেড', 'homemade'],
+            'গুড়' => ['গুড়', 'jaggery', 'পাটালি'],
+            'বড়ি' => ['বড়ি', 'pumpkin'],
+            'আমসত্ত্ব' => ['আমসত্ত্ব', 'pickle', 'আচার'],
+            'আচার' => ['আচার', 'pickle'],
+        ];
+
+        $words = preg_split('/\s+/u', $raw, -1, PREG_SPLIT_NO_EMPTY);
+        foreach ($words as $w) {
+            $terms[] = $w;
+            if (isset($aliases[$w])) {
+                foreach ($aliases[$w] as $a) {
+                    $terms[] = $a;
+                }
+            }
+            // Partial match on alias keys (e.g., "amsot" -> "amsotto")
+            foreach ($aliases as $key => $mapped) {
+                if (mb_strlen($w) >= 3 && str_contains($key, $w)) {
+                    foreach ($mapped as $m) {
+                        $terms[] = $m;
+                    }
+                }
+            }
+        }
+
+        return array_values(array_unique(array_filter($terms)));
     }
 }
