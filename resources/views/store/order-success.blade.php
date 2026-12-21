@@ -118,7 +118,7 @@
     </style>
 </head>
 <body class="ty-page">
-    <header class="memo-top-bar no-print">
+    <header class="memo-top-bar no-print" style="width:100%;">
         <a href="{{ route('home') }}" class="memo-back-btn"><span>←</span><span>ফিরে যান</span></a>
         <a href="{{ route('home') }}" style="display:inline-flex;align-items:center;">
             <img src="{{ asset('images/sotejkhaddo-logo.png') }}?v={{ filemtime(public_path('images/sotejkhaddo-logo.png')) }}" alt="Sotej Khaddo" style="height:40px;width:auto;object-fit:contain;">
