@@ -322,12 +322,17 @@ img { display: block; max-width: 100%; }
 .trust-card {
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px;
+  border-radius: 14px;
+  padding: 16px 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: var(--shadow-sm);
+  gap: 13px;
+  box-shadow: 0 2px 8px rgba(26, 43, 22, 0.03);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.trust-card:hover {
+  border-color: rgba(47, 158, 18, 0.35);
+  transform: translateY(-2px);
 }
 .trust-icon {
   width: 40px;
@@ -409,18 +414,18 @@ img { display: block; max-width: 100%; }
 .p-card {
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 6px rgba(26, 43, 22, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .p-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(47, 158, 18, 0.11);
+  border-color: rgba(47, 158, 18, 0.35);
 }
 .p-discount-badge {
   position: absolute;
@@ -473,7 +478,7 @@ img { display: block; max-width: 100%; }
 }
 .p-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 .p-price { font-size: 18px; font-weight: 800; color: var(--brand-green); }
-.p-old-price { font-size: 13px; color: var(--ink-muted); text-decoration: line-through; }
+.p-old-price { font-size: 13px; color: #8A9686; text-decoration: line-through; }
 
 .p-actions { display: grid; grid-template-columns: 1fr auto; gap: 7px; margin-top: auto; }
 .btn-card-order {
@@ -716,8 +721,8 @@ img { display: block; max-width: 100%; }
 .pdp-discount-pill { position: absolute; top: 16px; left: 16px; background: var(--accent-red); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
 .pdp-cod-stamp {
   position: absolute; top: 18px; right: 18px; width: 80px; height: 80px;
-  border-radius: 999px; border: 1.5px dashed var(--accent-rose); background: rgba(255,255,255,0.95);
-  color: var(--accent-rose); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 999px; border: 1.5px dashed var(--brand-green); background: rgba(255,255,255,0.96);
+  color: var(--brand-green); display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; transform: rotate(12deg); line-height: 1.15;
 }
 .pdp-cod-stamp span { font-size: 9px; }
@@ -748,7 +753,14 @@ img { display: block; max-width: 100%; }
 .notebook-pin { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 999px; background: radial-gradient(circle at 35% 35%, #FF6B6B, #B81D24); box-shadow: 0 3px 6px rgba(0,0,0,0.25); }
 .notebook-header { display: grid; grid-template-columns: 40px 1fr 60px; align-items: center; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink-primary); }
 .notebook-ruled-body { padding-top: 8px; font-size: 15px; line-height: 34px; color: var(--ink-secondary); background-image: repeating-linear-gradient(to bottom, transparent, transparent 33px, #EFE7DC 33px, #EFE7DC 34px); min-height: 150px; }
-.golden-marquee-band { background: var(--brand-gold); color: var(--ink-primary); overflow: hidden; padding: 11px 0; border-radius: 10px; margin-bottom: 36px; }
+.golden-marquee-band {
+  background: linear-gradient(90deg, #2F9E12 0%, #47B818 50%, #2F9E12 100%);
+  color: #FFFFFF;
+  overflow: hidden;
+  padding: 12px 0;
+  border-radius: 12px;
+  margin-bottom: 36px;
+}
 .marquee-track { display: flex; width: max-content; animation: marqueeScroll 32s linear infinite; }
 .golden-marquee-item { display: inline-flex; align-items: center; gap: 24px; padding-right: 24px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
