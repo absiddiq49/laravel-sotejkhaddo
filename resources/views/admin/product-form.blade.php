@@ -23,7 +23,7 @@
     @csrf
     @if($product->exists) @method('PUT') @endif
 
-    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start;">
+    <div class="admin-split-main">
         {{-- Left Main Card --}}
         <div class="card" style="display:flex;flex-direction:column;gap:16px;">
             <div class="card-header" style="margin-bottom:4px;">
@@ -45,7 +45,7 @@
                 <textarea name="description" rows="5" placeholder="পণ্যটি কীভাবে তৈরি, স্বাদ ও মান সম্পর্কে সংক্ষেপে লিখুন..." class="textarea" style="width:100%;">{{ old('description', $product->description) }}</textarea>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px;">
+            <div class="admin-form-row-3">
                 <div>
                     <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">বিক্রয় মূল্য (৳) *</label>
                     <input type="number" name="price" value="{{ old('price', $product->price) }}" class="input" style="width:100%;" required>
@@ -80,7 +80,7 @@
                     <input id="imageFileInput" type="file" name="image_file" accept="image/*" style="display:none;" onchange="previewSelectedImage(this)">
                 </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="admin-form-row-2">
                     <div>
                         <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">ক্যাটাগরি *</label>
                         <select name="category" class="select" style="width:100%;">

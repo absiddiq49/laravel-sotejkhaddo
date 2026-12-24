@@ -68,7 +68,7 @@
 </div>
 
 {{-- Status Breakdown + Quick Actions --}}
-<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:20px;">
+<div class="admin-split-main" style="margin-bottom:20px;">
     <div class="card">
         <div class="card-header">
             <h2 class="card-title">অর্ডার স্ট্যাটাস সারাংশ</h2>

@@ -16,7 +16,7 @@
     </div>
 @endif
 
-<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:20px;align-items:start;">
+<div class="admin-split-side">
     {{-- Add New Seasonal Slide Form --}}
     <div class="card">
         <div class="card-header">
