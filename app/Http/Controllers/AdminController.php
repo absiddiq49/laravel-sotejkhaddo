@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Banner;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -250,6 +251,53 @@ class AdminController extends Controller
         $product->delete();
 
         return redirect()->route('admin.products')->with('success', 'পণ্য মুছে ফেলা হয়েছে।');
+    }
+
+    // ============================================================
+    // Hero Banner / Seasonal Slides CRUD
+    // ============================================================
+    public function banners()
+    {
+        $banners = Banner::orderBy('sort_order')->orderByDesc('id')->get();
+
+        return view('admin.banners', ['banners' => $banners]);
+    }
+
+    public function storeBanner(Request $request)
+    {
+        $data = $request->validate([
+            'badge' => 'nullable|string|max:80',
+            'title' => 'required|string|max:160',
+            'subtitle' => 'nullable|string|max:240',
+            'cta_text' => 'nullable|string|max:60',
+            'cta_url' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0',
+            'image_file' => 'required|image|max:4096',
+        ]);
+
+        $data['image'] = $this->saveImage($request->file('image_file'));
+        $data['cta_text'] = $data['cta_text'] ?: 'এখনই অর্ডার করুন';
+        $data['cta_url'] = $data['cta_url'] ?: '#products';
+        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
+        $data['is_active'] = $request->boolean('is_active', true);
+
+        Banner::create($data);
+
+        return redirect()->route('admin.banners')->with('success', 'নতুন স্লাইড ব্যানার সফলভাবে যোগ করা হয়েছে!');
+    }
+
+    public function toggleBanner(Banner $banner)
+    {
+        $banner->update(['is_active' => ! $banner->is_active]);
+
+        return back()->with('success', 'ব্যানার স্ট্যাটাস আপডেট করা হয়েছে।');
+    }
+
+    public function destroyBanner(Banner $banner)
+    {
+        $banner->delete();
+
+        return back()->with('success', 'ব্যানার মুছে ফেলা হয়েছে।');
     }
 
     private function validateProduct(Request $request): array

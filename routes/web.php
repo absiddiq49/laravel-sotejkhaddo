@@ -44,5 +44,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/products/{product}/edit', [AdminController::class, 'editProduct'])->name('products.edit');
         Route::put('/products/{product}', [AdminController::class, 'updateProduct'])->name('products.update');
         Route::delete('/products/{product}', [AdminController::class, 'destroyProduct'])->name('products.destroy');
+
+        // Seasonal Hero Banners / Slides CRUD
+        Route::get('/banners', [AdminController::class, 'banners'])->name('banners');
+        Route::post('/banners', [AdminController::class, 'storeBanner'])->name('banners.store');
+        Route::patch('/banners/{banner}/toggle', [AdminController::class, 'toggleBanner'])->name('banners.toggle');
+        Route::delete('/banners/{banner}', [AdminController::class, 'destroyBanner'])->name('banners.destroy');
     });
 });

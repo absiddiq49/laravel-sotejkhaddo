@@ -7,7 +7,7 @@
     <title>@yield('title', 'সতেজ খাদ্য | SotejKhaddo — খাঁটি ও নিরাপদ গ্রামীণ খাবার')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/sotejkhaddo.css') }}?v={{ filemtime(public_path('css/sotejkhaddo.css')) }}">
 </head>
 <body>
@@ -89,8 +89,14 @@
                     রাজশাহীর নিজস্ব বাগান থেকে সংগৃহীত শতভাগ খাঁটি খেজুরের গুড় ও ঘরে তৈরি ঐতিহ্যবাহী খাবার।
                 </p>
                 <div class="pay-badges">
-                    <span class="pay-pill">Cash on Delivery</span>
-                    <span class="pay-pill" style="background:rgba(226,19,110,0.28);border:1px solid rgba(255,255,255,0.2);">bKash: ০১৬১৫-৬৪৯৯৮৯</span>
+                    <span class="cod-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                        Cash on Delivery
+                    </span>
+                    <span class="bkash-badge">
+                        <svg width="16" height="16" viewBox="0 0 32 32" fill="#E2136E"><path d="M16.2 4 11 16.5l7.5 1.8L23 6.2 16.2 4zm-5.8 13.6L6 28l9.8-6.4-5.4-4zm10.6 1.4-4.2 3.2L26 24.5l-5-5.5z"/></svg>
+                        <span>bKash · ০১৬১৫-৬৪৯৯৮৯</span>
+                    </span>
                 </div>
             </div>
             <div>
@@ -112,12 +118,23 @@
             </div>
             <div>
                 <div class="footer-heading">যোগাযোগ</div>
-                <ul class="footer-list">
-                    <li><a href="tel:+8801615649989">হটলাইন: ০১৬১৫-৬৪৯৯৮৯</a></li>
-                    <li><a href="https://wa.me/8801615649989" target="_blank">হোয়াটসঅ্যাপ: ০১৬১৫-৬৪৯৯৮৯</a></li>
-                    <li>bKash (Send Money): ০১৬১৫-৬৪৯৯৮৯</li>
-                    <li>ইমেইল: hello@sotejkhaddo.com</li>
-                    <li style="color:rgba(255,255,255,0.62);">ঢাকা ৳৬০ · বাইরে ৳১০০ (১–৩ দিন)</li>
+                <ul class="footer-list" style="gap:10px;">
+                    <li class="footer-contact-item">
+                        <span class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg></span>
+                        <a href="tel:+8801615649989">০১৬১৫-৬৪৯৯৮৯</a>
+                    </li>
+                    <li class="footer-contact-item">
+                        <span class="footer-contact-icon" style="color:#4ADE80;"><svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1.1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3z"/></svg></span>
+                        <a href="https://wa.me/8801615649989" target="_blank">WhatsApp অর্ডার</a>
+                    </li>
+                    <li class="footer-contact-item">
+                        <span class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                        <span>hello@sotejkhaddo.com</span>
+                    </li>
+                    <li class="footer-contact-item">
+                        <span class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+                        <span style="color:rgba(255,255,255,0.72);">ঢাকা ৳৬০ · বাইরে ৳১০০ (১–৩ দিন)</span>
+                    </li>
                 </ul>
             </div>
         </div>

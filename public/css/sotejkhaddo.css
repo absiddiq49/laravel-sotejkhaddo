@@ -23,10 +23,10 @@
   --radius-lg: 18px;
   --shadow-sm: 0 1px 3px rgba(26, 43, 22, 0.05), 0 4px 14px rgba(26, 43, 22, 0.04);
   --shadow-md: 0 10px 28px rgba(47, 158, 18, 0.12);
-  --font-serif: 'Hind Siliguri', 'Noto Serif Bengali', Georgia, serif;
-  --font-sans: 'Hind Siliguri', 'Geist', system-ui, -apple-system, sans-serif;
-  --font-en: 'Geist', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-  --font-script: 'Galada', 'Hind Siliguri', cursive;
+  --font-serif: 'Noto Sans Bengali', 'Geist', Georgia, serif;
+  --font-sans: 'Noto Sans Bengali', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-en: 'Geist', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --font-script: 'Galada', 'Noto Sans Bengali', cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -391,20 +391,25 @@ img { display: block; max-width: 100%; }
 /* =========================================================
    UNIFORM PRODUCT CARDS (GhorerBazar + Khaas Food Hybrid)
    ========================================================= */
-.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .filter-pill {
-  height: 34px;
-  padding: 0 16px;
+  height: 36px;
+  padding: 0 18px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #fff;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   color: var(--ink-secondary);
-  transition: all 0.15s;
+  white-space: nowrap;
+  transition: all 0.16s ease;
 }
-.filter-pill:hover { border-color: var(--brand-green); color: var(--brand-green); }
-.filter-pill.active { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
+.filter-pill:hover { border-color: var(--brand-green); color: var(--brand-green); background: var(--brand-green-soft); }
+.filter-pill.active { background: var(--brand-green); border-color: var(--brand-green); color: #fff; box-shadow: 0 4px 12px rgba(47, 158, 18, 0.24); }
 
 .products-grid {
   display: grid;
@@ -543,32 +548,142 @@ img { display: block; max-width: 100%; }
 .review-city { font-size: 11.5px; color: var(--ink-muted); }
 
 /* =========================================================
-   FOOTER
+   MODERN HERO SLIDE CAROUSEL (Admin-Managed Seasonal Ads)
+   ========================================================= */
+.hero-slider {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(125deg, #278C0E 0%, #3BA814 55%, #55C21E 100%);
+}
+.hero-slide {
+  display: none;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding: 38px 46px;
+  color: #fff;
+  min-height: 360px;
+  animation: slideFade 0.45s ease;
+}
+.hero-slide.active { display: grid; }
+@keyframes slideFade {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-slide-img-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 280px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+.hero-slide-img-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 4;
+  transition: background 0.15s;
+}
+.slider-arrow:hover { background: rgba(255, 255, 255, 0.35); }
+.slider-arrow.prev { left: 12px; }
+.slider-arrow.next { right: 12px; }
+.slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 4;
+}
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: all 0.25s;
+}
+.slider-dot.active { width: 24px; background: #FF9800; }
+
+/* =========================================================
+   MODERN EXECUTIVE FOOTER
    ========================================================= */
 .site-footer {
-  background: #1B3B13;
+  background: #132C0D;
   color: rgba(255, 255, 255, 0.88);
   margin-top: 56px;
+  position: relative;
+}
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #47B818 0%, #FF7A00 50%, #47B818 100%);
 }
 .footer-grid {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 44px 20px 32px;
+  padding: 46px 20px 32px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  grid-template-columns: 1.5fr 0.9fr 0.9fr 1.25fr;
   gap: 32px;
 }
-.footer-heading { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 14px; }
-.footer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.footer-list a:hover { color: var(--brand-gold); }
-.pay-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.pay-pill {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 11.5px;
-  font-weight: 600;
+.footer-heading {
+  font-size: 14px;
+  font-weight: 700;
   color: #fff;
+  margin-bottom: 14px;
+  letter-spacing: 0.01em;
+}
+.footer-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: rgba(255,255,255,0.78); }
+.footer-list a:hover { color: #FFA726; }
+.footer-contact-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: rgba(255,255,255,0.85); }
+.footer-contact-icon {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: rgba(255,255,255,0.09); color: #FFA726;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pay-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.bkash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: #E2136E;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.cod-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
 }
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1012,7 +1127,23 @@ img { display: block; max-width: 100%; }
     white-space: nowrap;
   }
   .dock-item svg { width: 18px; height: 18px; }
-  .dock-center-btn { width: 42px; height: 42px; border-radius: 999px; background: var(--brand-green); color: #fff; display: flex; align-items: center; justify-content: center; margin-top: -12px; box-shadow: 0 6px 16px rgba(47, 158, 18, 0.35); flex-shrink: 0; }
+  .hero-slide { grid-template-columns: 1fr; padding: 24px 18px 40px; min-height: auto; text-align: left; }
+  .hero-slide-img-box { height: 210px; }
+  .slider-arrow { display: none; }
+  .dock-center-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FF7A00 0%, #FF9E00 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -16px;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 20px rgba(255, 122, 0, 0.45);
+    flex-shrink: 0;
+  }
 }
 
 @media print {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Banner;
 use App\Models\Order;
 use App\Models\Product;
 use App\Support\Bn;
@@ -97,7 +98,10 @@ class StorefrontController extends Controller
             ],
         ];
 
+        $banners = Banner::where('is_active', true)->orderBy('sort_order')->orderByDesc('id')->get();
+
         return view('store.home', [
+            'banners' => $banners,
             'products' => $products,
             'homemadeProducts' => $homemadeProducts,
             'spotlightProduct' => $spotlightProduct,

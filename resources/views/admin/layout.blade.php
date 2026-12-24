@@ -6,7 +6,7 @@
     <title>@yield('title', 'অ্যাডমিন প্যানেল') — সতেজ খাদ্য</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #F6FAF4;
@@ -28,7 +28,7 @@
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Hind Siliguri', 'Geist', system-ui, sans-serif;
+            font-family: 'Noto Sans Bengali', 'Geist', system-ui, sans-serif;
             background: var(--bg);
             color: var(--ink);
             line-height: 1.5;
@@ -191,7 +191,7 @@
             gap: 14px;
             margin-bottom: 22px;
         }
-        .admin-title { font-family: 'Hind Siliguri', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+        .admin-title { font-family: 'Noto Sans Bengali', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); }
         .admin-subtitle { font-size: 13px; color: var(--muted); margin-top: 3px; }
         .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -466,6 +466,10 @@
                 <a href="{{ route('admin.products') }}" class="admin-nav-link {{ request()->routeIs('admin.products*') ? 'active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
                     <span>পণ্যসমূহ</span>
+                </a>
+                <a href="{{ route('admin.banners') }}" class="admin-nav-link {{ request()->routeIs('admin.banners*') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span>ব্যানার স্লাইড</span>
                 </a>
                 <a href="{{ route('admin.orders.export') }}" class="admin-nav-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>

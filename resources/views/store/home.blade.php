@@ -2,51 +2,52 @@
 
 @section('content')
 <div class="container">
-    {{-- 1. Clean High-Converting Hero Banner --}}
+    {{-- 1. Modern Admin-Managed Hero Slide Carousel --}}
     <section class="hero-wrap">
-        <div class="hero-banner">
-            <div>
-                <div class="hero-pill">১০০% খাঁটি · রাজশাহী থেকে সরাসরি</div>
-                <h1 class="hero-title">রাজশাহীর খাঁটি খেজুরের গুড় ও ঘরে তৈরি খাবার</h1>
-                <p class="hero-subtitle">কোনো চিনি, রং বা প্রিজারভেটিভ ছাড়াই সরাসরি গাছির বাগান থেকে আপনার পরিবারের জন্য নিরাপদ ও সতেজ খাবার।</p>
-
-                <div class="hero-cta-row">
-                    <a href="#products" class="btn-hero-gold">
-                        <span>এখনই অর্ডার করুন</span>
-                        <span>→</span>
-                    </a>
-                    <a href="https://wa.me/8801615649989" target="_blank" class="btn-hero-ghost">
-                        <span>হোয়াটসঅ্যাপে অর্ডার</span>
-                    </a>
-                </div>
-
-                <div class="hero-stats">
-                    <div><strong>৫,০০০+</strong>সন্তুষ্ট পরিবার</div>
-                    <div><strong>১–৩ দিন</strong>সারা দেশে ডেলিভারি</div>
-                    <div><strong>COD</strong>পণ্য হাতে পেয়ে পেমেন্ট</div>
-                </div>
-            </div>
-
-            <div class="hero-collage">
-                <a href="{{ route('product.show', 'jhola-combo') }}" class="hero-img-card featured">
-                    <img src="/images/jaggery-combo.jpg" alt="ঝোলা গুড় কম্বো">
+        <div class="hero-slider" id="heroSlider">
+            @foreach($banners as $idx => $banner)
+                <div class="hero-slide {{ $idx === 0 ? 'active' : '' }}" data-slide="{{ $idx }}">
                     <div>
-                        <span class="p-weight-chip">বেস্ট সেলার কম্বো</span>
-                        <div class="hero-img-title" style="font-size:15px;">ঝোলা গুড় কম্বো (৩ কেজি)</div>
-                        <div class="hero-img-price" style="font-size:14px;">৳১,০৯০</div>
+                        @if($banner->badge)
+                            <div class="hero-pill">{{ $banner->badge }}</div>
+                        @endif
+                        <h1 class="hero-title">{{ $banner->title }}</h1>
+                        @if($banner->subtitle)
+                            <p class="hero-subtitle">{{ $banner->subtitle }}</p>
+                        @endif
+
+                        <div class="hero-cta-row">
+                            <a href="{{ $banner->cta_url }}" class="btn-hero-gold">
+                                <span>{{ $banner->cta_text }}</span>
+                                <span>→</span>
+                            </a>
+                            <a href="https://wa.me/8801615649989" target="_blank" class="btn-hero-ghost">
+                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-stats">
+                            <div><strong>৫,০০০+</strong>সন্তুষ্ট পরিবার</div>
+                            <div><strong>১–৩ দিন</strong>সারা দেশে ডেলিভারি</div>
+                            <div><strong>COD</strong>হাতে পেয়ে পেমেন্ট</div>
+                        </div>
                     </div>
-                </a>
-                <a href="{{ route('product.show', 'gol-patali') }}" class="hero-img-card">
-                    <img src="/images/jaggery-round-patali.jpg" alt="গোল পাটালি">
-                    <div class="hero-img-title">গোল পাটালি</div>
-                    <div class="hero-img-price">৳৪০০</div>
-                </a>
-                <a href="{{ route('product.show', 'amsotto-achar') }}" class="hero-img-card">
-                    <img src="/images/mango-pickle.jpg" alt="আমসত্ত্ব আচার">
-                    <div class="hero-img-title">আমসত্ত্ব আচার</div>
-                    <div class="hero-img-price">৳৭০০</div>
-                </a>
-            </div>
+
+                    <div class="hero-slide-img-box">
+                        <img src="{{ $banner->image }}" alt="{{ $banner->title }}">
+                    </div>
+                </div>
+            @endforeach
+
+            @if($banners->count() > 1)
+                <button type="button" class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Previous slide">‹</button>
+                <button type="button" class="slider-arrow next" onclick="moveSlide(1)" aria-label="Next slide">›</button>
+                <div class="slider-dots">
+                    @foreach($banners as $idx => $banner)
+                        <button type="button" class="slider-dot {{ $idx === 0 ? 'active' : '' }}" onclick="goSlide({{ $idx }})" aria-label="Slide {{ $idx + 1 }}"></button>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 
@@ -230,3 +231,23 @@
     </section>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        const dots = Array.from(document.querySelectorAll('.slider-dot'));
+        if (slides.length <= 1) return;
+        let current = 0;
+        window.goSlide = function (i) {
+            current = (i + slides.length) % slides.length;
+            slides.forEach((s, si) => s.classList.toggle('active', si === current));
+            dots.forEach((d, di) => d.classList.toggle('active', di === current));
+        };
+        window.moveSlide = function (delta) {
+            window.goSlide(current + delta);
+        };
+        setInterval(() => window.goSlide(current + 1), 5000);
+    })();
+</script>
+@endpush
